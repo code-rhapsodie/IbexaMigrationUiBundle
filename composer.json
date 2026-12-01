@@ -29,6 +29,7 @@
         "twig/twig": "^3.10"
     },
     "suggest": {
+        "ibexa/mcp": "Exposes read-only MCP tools to query the migrations (Ibexa 5.0)",
         "doctrine/doctrine-migrations-bundle": "Lists migrations tracked by Doctrine Migrations",
         "ibexa/doctrine-migrations": "Lists Ibexa service-based Doctrine migrations",
         "tanoconsulting/ibexa-migration-bundle": "Lists Kaliop-style migrations"

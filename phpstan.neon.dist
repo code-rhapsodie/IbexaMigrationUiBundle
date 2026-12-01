@@ -8,3 +8,6 @@ parameters:
     paths:
         - src
         - tests
+    excludePaths:
+        # Needs the optional ibexa/mcp package (Ibexa 5.0), not installed in dev.
+        - src/Mcp/MigrationTools.php
