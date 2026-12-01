@@ -9,6 +9,7 @@ use Ibexa\Contracts\Mcp\McpCapabilityInterface;
 use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
 use InvalidArgumentException;
 use Mcp\Exception\ToolCallException;
+use Mcp\Schema\ToolAnnotations;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -30,7 +31,9 @@ final class MigrationTools implements McpCapabilityInterface
      */
     #[McpTool(
         name: 'list_migration_sources',
+        title: 'List migration sources',
         description: 'Lists the migration sources detected on the repository (doctrine, ibexa_doctrine, ibexa_migrations, kaliop) with the number of migrations per status.',
+        annotations: new ToolAnnotations(title: 'List migration sources', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false),
     )]
     public function listMigrationSources(): array
     {
@@ -55,7 +58,9 @@ final class MigrationTools implements McpCapabilityInterface
      */
     #[McpTool(
         name: 'list_migrations',
+        title: 'List migrations',
         description: 'Lists the migrations of one source (name, status, description, target version, executed at, execution time, path), with optional filters and pagination. Does not return error messages: use get_migration for those.',
+        annotations: new ToolAnnotations(title: 'List migrations', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false),
     )]
     public function listMigrations(string $source, ?string $status = null, ?string $search = null, int $page = 1, int $perPage = MigrationReader::DEFAULT_PER_PAGE): array
     {
@@ -76,7 +81,9 @@ final class MigrationTools implements McpCapabilityInterface
      */
     #[McpTool(
         name: 'get_migration',
+        title: 'Get migration',
         description: 'Returns the details of one migration, including the Kaliop execution error message when there is one.',
+        annotations: new ToolAnnotations(title: 'Get migration', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false),
     )]
     public function getMigration(string $source, string $name): array
     {
