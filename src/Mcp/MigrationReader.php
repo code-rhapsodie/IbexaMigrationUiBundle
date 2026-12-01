@@ -127,22 +127,22 @@ final class MigrationReader
         $data = [
             'name' => $entry->name,
             'status' => $entry->status->value,
-            'description' => self::truncate($entry->description, self::MAX_DESCRIPTION_LENGTH),
+            'description' => $this->truncate($entry->description, self::MAX_DESCRIPTION_LENGTH),
             'target_version' => $entry->targetVersion,
             'executed_at' => $entry->executedAt?->format(\DATE_ATOM),
             'execution_time' => $entry->executionTime,
-            'path' => self::truncate($entry->path, self::MAX_PATH_LENGTH),
+            'path' => $this->truncate($entry->path, self::MAX_PATH_LENGTH),
             'has_error' => $entry->error !== null && $entry->error !== '',
         ];
         // The (potentially long) error is only returned by get_migration.
         if ($detailed) {
-            $data['error'] = self::truncate($entry->error, self::MAX_ERROR_LENGTH);
+            $data['error'] = $this->truncate($entry->error, self::MAX_ERROR_LENGTH);
         }
 
         return $data;
     }
 
-    private static function truncate(?string $value, int $max): ?string
+    private function truncate(?string $value, int $max): ?string
     {
         if ($value === null || mb_strlen($value) <= $max) {
             return $value;
