@@ -1,0 +1,11 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    CodeRhapsodie\IbexaMigrationUiBundle\Mcp\MigrationReader:
+        arguments:
+            $sources: !tagged_iterator code_rhapsodie.migration_ui.source
+
+    CodeRhapsodie\IbexaMigrationUiBundle\Mcp\MigrationTools: ~

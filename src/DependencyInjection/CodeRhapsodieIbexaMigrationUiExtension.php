@@ -35,6 +35,11 @@ final class CodeRhapsodieIbexaMigrationUiExtension extends Extension
         $container->setParameter('code_rhapsodie_migration_ui.ibexa_migration_classes', []);
 
         (new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config')))->load('services.yaml');
+
+        // MCP tools need ibexa/mcp (Ibexa 5.0): nothing changes when it is not installed.
+        if (interface_exists('Ibexa\\Contracts\\Mcp\\McpCapabilityInterface')) {
+            (new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config')))->load('mcp.yaml');
+        }
     }
 
     private function detectDoctrineMigrationsTable(ContainerBuilder $container): ?string

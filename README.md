@@ -27,6 +27,33 @@ Details:
 
 The page follows Ibexa's native admin look (tabs, dropdown, table, badges, modal, pagination). The page size uses the user's *Items per page* setting (`subitems_limit`, *My account > Settings*) and dates (short format) use the user's date format and timezone settings. English and French translations are included.
 
+## MCP tools (Ibexa 5.0, optional)
+
+With [`ibexa/mcp`](https://doc.ibexa.co/en/5.0/ai/mcp/mcp_config/) installed, the bundle provides **read-only** MCP tools (nothing is registered otherwise, and Ibexa 4.6 is unaffected):
+
+| Tool | Purpose |
+|---|---|
+| `list_migration_sources` | Detected sources with the number of migrations per status |
+| `list_migrations` | Migrations of one source: `source`, optional `status`, `search`, `page`, `perPage` (max 100) |
+| `get_migration` | One migration by exact name, including the Kaliop error (truncated to 2000 characters) |
+
+Add the class to the `tools` of an MCP server:
+
+```yaml
+ibexa:
+    repositories:
+        default:
+            mcp:
+                migrations:
+                    path: /mcp/migrations
+                    enabled: true
+                    discovery_cache: cache.tagaware.filesystem
+                    tools:
+                        - CodeRhapsodie\IbexaMigrationUiBundle\Mcp\MigrationTools
+```
+
+Every tool checks the `migration_ui` / `view` policy for the authenticated MCP user and reads the repository of the current siteaccess. Clear the `discovery_cache` pool after enabling it.
+
 ## Screenshots
 
 Doctrine Migrations tab, with executed and pending ("To do") migrations:
